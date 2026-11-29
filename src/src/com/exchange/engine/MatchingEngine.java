@@ -94,6 +94,13 @@ public class MatchingEngine {
         return books.get(symbol.trim().toUpperCase());
     }
 
+    /** Symbols that have (or have had) an order book, sorted alphabetically. */
+    public List<String> getSymbols() {
+        List<String> symbols = new ArrayList<>(books.keySet());
+        Collections.sort(symbols);
+        return symbols;
+    }
+
     public List<Trade> getTradeLog() {
         return Collections.unmodifiableList(tradeLog);
     }
